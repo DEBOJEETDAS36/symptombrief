@@ -1,6 +1,6 @@
 # SymptomBrief
 
-Next.js 14 + MongoDB + Claude API + Stripe.
+Next.js 14 + MongoDB + Groq API + Stripe.
 
 ## Run it
 1. `npm install`
@@ -19,6 +19,9 @@ Indexes are created on first request: `users.email` unique, `logs(userId, logDat
 
 ## Auth
 Accounts are email + password. Passwords are hashed with scrypt, and sessions use a signed HTTP-only cookie (JWT, 30 days) via `jose`. API routes accept either the cookie or an `Authorization: Bearer <token>` header.
+
+## Groq
+Create an API key at https://console.groq.com/keys and set `GROQ_API_KEY`. `GROQ_MODEL` defaults to `openai/gpt-oss-20b`; any Groq chat model that supports JSON mode works.
 
 ## Stripe
 - Create two Prices: $7 recurring monthly, and $29 one-time. Put their IDs in `.env.local`.
