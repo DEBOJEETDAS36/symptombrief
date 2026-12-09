@@ -35,7 +35,8 @@ async function ensureIndexes() {
       await Promise.all([
         db.collection('users').createIndex({ email: 1 }, { unique: true }),
         db.collection('logs').createIndex({ userId: 1, logDate: -1 }),
-        db.collection('briefs').createIndex({ userId: 1, createdAt: -1 })
+        db.collection('briefs').createIndex({ userId: 1, createdAt: -1 }),
+        db.collection('waitlist').createIndex({ email: 1 }, { unique: true })
       ])
     })().catch(err => {
       indexPromise = undefined
@@ -51,7 +52,8 @@ export async function db() {
   return {
     users: database.collection('users'),
     logs: database.collection('logs'),
-    briefs: database.collection('briefs')
+    briefs: database.collection('briefs'),
+    waitlist: database.collection('waitlist')
   }
 }
 

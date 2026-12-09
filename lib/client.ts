@@ -1,4 +1,4 @@
-export type SessionUser = { id: string; email: string; isPro: boolean }
+export type SessionUser = { id: string; email: string; isPro: boolean; isAdmin?: boolean }
 
 export async function getSession(): Promise<SessionUser | null> {
   try {

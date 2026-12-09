@@ -1,9 +1,5 @@
 import Link from 'next/link'
-const plans = [
-  { name: 'Free', price: '$0', note: 'Try it, then keep your logs', items: ['Guest mode, no signup', 'Save 30 days of logs', 'One-page brief, printable as PDF'], cta: 'Start logging', href: '/log' },
-  { name: 'Pro', price: '$7/mo', note: 'For ongoing conditions', items: ['30-day specialist overview', 'Shareable link for your doctor', 'Unlimited briefs'], cta: 'Go Pro', href: '/login', featured: true },
-  { name: 'Lifetime', price: '$29', note: 'Pay once', items: ['Everything in Pro', 'No renewal, ever'], cta: 'Get lifetime', href: '/login' }
-]
+import WaitlistForm from '@/components/WaitlistForm'
 export default function Home() {
   return (
     <div>
@@ -30,13 +26,28 @@ export default function Home() {
           <li><div className="font-medium">AI writes the brief</div><p className="mt-1 text-sm text-muted">Chief concern, timeline, trend, patterns, and questions to ask.</p></li>
           <li><div className="font-medium">Hand it over</div><p className="mt-1 text-sm text-muted">Save as PDF or send a link before your visit.</p></li>
         </ol></section>
-      <section className="py-10"><h2 className="text-3xl font-semibold">Pricing</h2>
-        <div className="mt-6 grid gap-4 md:grid-cols-3">{plans.map(p => (
-          <div key={p.name} className={`rounded-lg bg-white p-6 ${p.featured ? 'border-2 border-brand' : 'border border-line'}`}>
-            <div className="text-sm text-muted">{p.name}</div><div className="mt-1 font-serif text-3xl font-semibold">{p.price}</div><div className="text-sm text-muted">{p.note}</div>
-            <ul className="mt-4 space-y-1.5 text-sm">{p.items.map(i => <li key={i}>{i}</li>)}</ul>
-            <Link href={p.href} className={`${p.featured ? 'btn' : 'btn-ghost'} mt-5 w-full`}>{p.cta}</Link>
-          </div>))}</div></section>
+      <section id="waitlist" className="py-10">
+        <div className="rounded-lg border-2 border-brand bg-white p-6 md:p-8">
+          <div className="grid gap-8 md:grid-cols-[1.2fr_1fr] md:items-center">
+            <div>
+              <div className="text-sm font-medium uppercase tracking-wide text-brand">Early access</div>
+              <h2 className="mt-2 text-3xl font-semibold">Join the waitlist for a working demo</h2>
+              <p className="mt-3 max-w-lg text-muted">We&apos;re not charging for SymptomBrief yet. Join the waitlist and get one working demo of the app as soon as it&apos;s ready, plus first word when paid plans open up.</p>
+              <ul className="mt-4 space-y-1.5 text-sm text-muted">
+                <li>No payment details, no commitment</li>
+                <li>One working demo of the app</li>
+                <li>Waitlist members get first access</li>
+              </ul>
+            </div>
+            <div>
+              <div className="text-sm font-medium">Get on the list</div>
+              <WaitlistForm />
+              <p className="mt-3 text-xs text-muted">Just your email. We&apos;ll only use it to contact you about SymptomBrief.</p>
+              <Link href="/log" className="mt-3 inline-block text-sm underline hover:text-brand">Or try the free guest demo now →</Link>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   )
 }

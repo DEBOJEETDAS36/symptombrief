@@ -2,12 +2,13 @@
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { getSession, notifyAuthChanged, signOut } from '@/lib/client'
+import type { SessionUser } from '@/lib/client'
 
 export default function Nav() {
-  const [email, setEmail] = useState<string | null>(null)
+  const [user, setUser] = useState<SessionUser | null>(null)
 
   useEffect(() => {
-    const refresh = () => getSession().then(user => setEmail(user?.email ?? null))
+    const refresh = () => getSession().then(u => setUser(u))
     refresh()
     window.addEventListener('auth-changed', refresh)
     return () => window.removeEventListener('auth-changed', refresh)
@@ -24,9 +25,10 @@ export default function Nav() {
       <Link href="/" className="font-serif text-xl font-semibold text-brand">SymptomBrief</Link>
       <nav className="flex items-center gap-5 text-sm">
         <Link href="/log" className="hover:text-brand">Log</Link>
-        {email ? (
+        {user ? (
           <>
             <Link href="/dashboard" className="hover:text-brand">Dashboard</Link>
+            {user.isAdmin && <Link href="/admin/waitlist" className="hover:text-brand">Waitlist</Link>}
             <button onClick={logout} className="text-muted hover:text-ink">Sign out</button>
           </>
         ) : (

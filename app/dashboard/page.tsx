@@ -40,12 +40,6 @@ export default function Dashboard() {
     router.push('/brief/' + j.id)
   }
 
-  async function upgrade(plan: string) {
-    const r = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ plan }) })
-    const j = await r.json()
-    if (j.url) location.href = j.url; else setErr(j.error)
-  }
-
   const ready = days.size >= 3
   return (
     <div className="pt-6">
@@ -61,9 +55,9 @@ export default function Dashboard() {
         <p className="mt-1 text-sm text-muted">A specialist-ready report: trends, frequent symptoms, likely triggers, and a short narrative. Needs at least 3 logged days.</p>
         {err && <p className="mt-3 text-sm text-red-700">{err}</p>}
         {session?.isPro ? <button className="btn mt-4" disabled={!ready || busy} onClick={overview}>{busy ? 'Analyzing…' : ready ? 'Generate my 30-day overview' : `Log ${3 - days.size} more day(s) to unlock`}</button> : (
-          <div className="mt-4 flex flex-wrap gap-3">
-            <button className="btn" onClick={() => upgrade('monthly')}>Go Pro: $7 / month</button>
-            <button className="btn-ghost" onClick={() => upgrade('lifetime')}>Lifetime: $29 once</button>
+          <div className="mt-4 flex flex-wrap items-center gap-3">
+            <p className="text-sm text-muted">Pricing isn&apos;t live yet. Join the waitlist and get one working demo of the app.</p>
+            <Link href="/#waitlist" className="btn">Join the waitlist</Link>
           </div>
         )}
       </section>
